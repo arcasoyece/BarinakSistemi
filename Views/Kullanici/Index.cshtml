@@ -1,0 +1,71 @@
+@*
+    ADMİN - KULLANICI YÖNETİMİ
+    "Onayla" ve "Askıya Al" butonları AJAX ile çalışır (admin.js).
+    Dönen cevaba göre rozet ve buton metni sayfa yenilenmeden değişir.
+*@
+@model List<Kullanici>
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    string? secili = ViewBag.SeciliRol;
+}
+
+<h2 class="fw-bold mb-3">Kullanıcı Yönetimi</h2>
+
+@* Rol filtresi: bu kısım normal link (sayfa yenilenir), sunucu tarafında filtrelenir *@
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link @(secili == null ? "active" : "")" asp-action="Index">Tümü</a></li>
+    <li class="nav-item"><a class="nav-link @(secili == Roller.Barinak ? "active" : "")" asp-action="Index" asp-route-rol="@Roller.Barinak">Barınaklar</a></li>
+    <li class="nav-item"><a class="nav-link @(secili == Roller.Kullanici ? "active" : "")" asp-action="Index" asp-route-rol="@Roller.Kullanici">Kullanıcılar</a></li>
+    <li class="nav-item"><a class="nav-link @(secili == Roller.Admin ? "active" : "")" asp-action="Index" asp-route-rol="@Roller.Admin">Yöneticiler</a></li>
+</ul>
+
+<div class="table-responsive">
+    <table class="table align-middle bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Ad / E-posta</th>
+                <th>Rol</th>
+                <th>Şehir</th>
+                <th>Kayıt</th>
+                <th>Onay</th>
+                <th>Hesap</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var k in Model)
+            {
+                bool barinakMi = k.Rol.RolAdi == Roller.Barinak;
+                <tr id="kullanici-@k.KullaniciId">
+                    <td>
+                        <div class="fw-semibold">@k.AdSoyad</div>
+                        <div class="small text-muted">@k.Email</div>
+                    </td>
+                    <td><span class="badge bg-light text-dark border">@k.Rol.RolAdi</span></td>
+                    <td class="small">@k.Sehir</td>
+                    <td class="small text-muted">@k.KayitTarihi.ToString("dd.MM.yyyy")</td>
+                    <td>
+                        @if (barinakMi)
+                        {
+                            <button type="button" class="btn btn-sm btn-onay @(k.Onayli ? "btn-success" : "btn-outline-warning")" data-id="@k.KullaniciId">
+                                @(k.Onayli ? "✔ Onaylı" : "⏳ Onayla")
+                            </button>
+                        }
+                        else
+                        {
+                            <span class="text-muted small">-</span>
+                        }
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-aktiflik @(k.Aktif ? "btn-outline-secondary" : "btn-danger")" data-id="@k.KullaniciId">
+                            @(k.Aktif ? "Aktif" : "Askıda")
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,50 @@
+@*
+    PARTIAL VIEW (kısmi görünüm): Tam bir sayfa değil, bir sayfa PARÇASI.
+    Hayvan kartları listesini çizer. İki yerde kullanılır:
+      1) Hayvan/Index sayfası ilk açıldığında
+      2) AJAX filtrelemede: HayvanController.Filtrele() sadece bu parçayı
+         döndürür, jQuery de bunu #hayvanListesi içine yerleştirir.
+*@
+@model List<HayvanKartViewModel>
+
+@if (!Model.Any())
+{
+    <div class="col-12">
+        <div class="bos-durum">
+            <div class="fs-1">🔍</div>
+            <p class="mb-0">Aradığınız kriterlere uygun hayvan bulunamadı.</p>
+        </div>
+    </div>
+}
+
+@foreach (var kart in Model)
+{
+    var h = kart.Hayvan;
+    <div class="col-sm-6 col-lg-4">
+        <div class="card hayvan-kart h-100">
+            <a asp-controller="Hayvan" asp-action="Detay" asp-route-id="@h.HayvanId" class="text-decoration-none">
+                <partial name="_HayvanGorsel" model="h" />
+            </a>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="card-title mb-1">@h.Ad</h5>
+                    @if (User.IsInRole(Roller.Kullanici))
+                    {
+                        @* data-hayvan-id: JavaScript hangi hayvana tıklandığını bu özellikten okur *@
+                        <button type="button" class="btn-favori @(kart.FavorideMi ? "aktif" : "")"
+                                data-hayvan-id="@h.HayvanId" title="Favorilere ekle/çıkar">
+                            <i class="bi @(kart.FavorideMi ? "bi-heart-fill" : "bi-heart")"></i>
+                        </button>
+                    }
+                </div>
+                <p class="text-muted small mb-2">
+                    @h.Tur?.TurAdi · @h.Cinsiyet · @h.Yas yaş · <i class="bi bi-geo-alt"></i> @h.Sehir
+                </p>
+                <p class="card-text small">@(h.Aciklama?.Length > 90 ? h.Aciklama[..90] + "…" : h.Aciklama)</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+                <a asp-controller="Hayvan" asp-action="Detay" asp-route-id="@h.HayvanId" class="btn btn-sm btn-ana w-100">Tanış</a>
+            </div>
+        </div>
+    </div>
+}

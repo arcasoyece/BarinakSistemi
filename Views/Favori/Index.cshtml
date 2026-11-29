@@ -1,0 +1,44 @@
+@*
+    FAVORİLERİM
+    Kalp ikonuna basınca favoriden çıkar (site.js'teki ortak favori kodu).
+    Bu sayfada ayrıca kart da ekrandan kaldırılır (data-favori-sayfasi özelliği sayesinde).
+*@
+@model List<Favori>
+@{
+    ViewData["Title"] = "Favorilerim";
+}
+
+<h2 class="fw-bold mb-3">Favorilerim</h2>
+
+<div id="favoriBos" class="bos-durum @(Model.Any() ? "d-none" : "")">
+    <div class="fs-1">💔</div>
+    <p>Favori listeniz boş.</p>
+    <a asp-controller="Hayvan" asp-action="Index" class="btn btn-ana">Hayvanlara göz at</a>
+</div>
+
+<div class="row g-4" data-favori-sayfasi="true">
+    @foreach (var f in Model)
+    {
+        var h = f.Hayvan;
+        <div class="col-sm-6 col-lg-4 favori-kart">
+            <div class="card hayvan-kart h-100">
+                <a asp-controller="Hayvan" asp-action="Detay" asp-route-id="@h.HayvanId">
+                    <partial name="_HayvanGorsel" model="h" />
+                </a>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title mb-1">@h.Ad</h5>
+                        <button type="button" class="btn-favori aktif" data-hayvan-id="@h.HayvanId" title="Favorilerden çıkar">
+                            <i class="bi bi-heart-fill"></i>
+                        </button>
+                    </div>
+                    <p class="text-muted small mb-1">@h.Tur.TurAdi · @h.Yas yaş · @h.Sehir</p>
+                    @if (h.Durum == HayvanDurum.Sahiplendirildi)
+                    {
+                        <span class="badge bg-secondary">Sahiplendirildi</span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

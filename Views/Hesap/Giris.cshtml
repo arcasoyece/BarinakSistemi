@@ -1,0 +1,70 @@
+@*
+    GİRİŞ SAYFASI
+    @model: Bu sayfanın hangi veri tipiyle çalıştığını söyler.
+    asp-for="Email": Tag Helper. Input'un name/id'sini "Email" yapar, ViewModel'deki
+    [Required], [EmailAddress] kurallarını jQuery Validation için HTML'e ekler.
+*@
+@model GirisViewModel
+@{
+    ViewData["Title"] = "Giriş";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card form-kart">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">Giriş Yap</h3>
+                <p class="text-muted small mb-4">Hesabınız yok mu? <a asp-action="Kayit">Kayıt olun</a></p>
+
+                <form asp-action="Giris" method="post">
+                    @* ModelOnly: alana bağlı olmayan genel hataları gösterir ("E-posta veya şifre hatalı") *@
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" autofocus />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Sifre" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="Sifre" class="form-control" id="sifreAlani" />
+                            @* DOM örneği: butona basınca input'un type'ını password <-> text yapıyoruz *@
+                            <button type="button" class="btn btn-outline-secondary" id="sifreGoster" title="Şifreyi göster">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Sifre" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-ana w-100">Giriş Yap</button>
+                </form>
+
+                <details class="mt-4 small text-muted">
+                    <summary>Demo hesapları</summary>
+                    <ul class="mb-0 mt-2">
+                        <li>Yönetici: admin@barinak.com / Admin123!</li>
+                        <li>Barınak (onaylı): pati@barinak.com / Sifre123!</li>
+                        <li>Barınak (onaysız): dostlar@barinak.com / Sifre123!</li>
+                        <li>Kullanıcı: ayse@mail.com / Sifre123!</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Şifreyi göster/gizle (saf DOM + jQuery)
+        $("#sifreGoster").on("click", function () {
+            const alan = $("#sifreAlani");
+            const gizliMi = alan.attr("type") === "password";
+            alan.attr("type", gizliMi ? "text" : "password");
+            $(this).find("i").toggleClass("bi-eye bi-eye-slash");
+        });
+    </script>
+}

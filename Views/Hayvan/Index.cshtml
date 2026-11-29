@@ -1,0 +1,61 @@
+@*
+    HAYVAN LİSTESİ + AJAX FİLTRE
+    Filtre alanlarında bir değişiklik olunca wwwroot/js/hayvan-filtre.js
+    sunucuya AJAX isteği atar ve #hayvanListesi kutusunun içini yeni kartlarla
+    değiştirir. Sayfa YENİLENMEZ.
+*@
+@model List<HayvanKartViewModel>
+@{
+    ViewData["Title"] = "Sahiplendirilecek Dostlar";
+    var sehirler = (List<string>)ViewBag.Sehirler;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+    <div>
+        <h2 class="fw-bold mb-0">Sahiplendirilecek Dostlar</h2>
+        <p class="text-muted mb-0"><span id="sonucSayisi">@Model.Count</span> hayvan yuva bekliyor</p>
+    </div>
+</div>
+
+<form id="filtreFormu" class="filtre-kutu row g-2 mb-4" onsubmit="return false;">
+    <div class="col-md-4">
+        <input type="search" name="arama" class="form-control" placeholder="İsim veya açıklamada ara..." />
+    </div>
+    <div class="col-6 col-md-2">
+        <select name="turId" class="form-select" asp-items="ViewBag.Turler">
+            <option value="">Tüm türler</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <select name="sehir" class="form-select">
+            <option value="">Tüm şehirler</option>
+            @foreach (var s in sehirler)
+            {
+                <option value="@s">@s</option>
+            }
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <select name="cinsiyet" class="form-select">
+            <option value="">Cinsiyet</option>
+            <option>Dişi</option>
+            <option>Erkek</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <button type="button" id="filtreTemizle" class="btn btn-outline-secondary w-100">Temizle</button>
+    </div>
+</form>
+
+@* Yükleniyor göstergesi: AJAX isteği sürerken görünür *@
+<div id="yukleniyor" class="text-center py-3 d-none">
+    <div class="spinner-border text-secondary" role="status"></div>
+</div>
+
+<div id="hayvanListesi" class="row g-4">
+    <partial name="_HayvanKartlari" model="Model" />
+</div>
+
+@section Scripts {
+    <script src="~/js/hayvan-filtre.js" asp-append-version="true"></script>
+}

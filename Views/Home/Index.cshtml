@@ -1,0 +1,72 @@
+@* Ana sayfa. Model: HomeController.Index()'ten gelen son 3 hayvan *@
+@model List<Hayvan>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="hero rounded-4 p-4 p-md-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-md-7">
+            <h1 class="fw-bold display-5">Bir dost, bir yuva bekliyor.</h1>
+            <p class="lead mb-4">
+                Barınaklardaki kedi, köpek ve diğer dostlarımızı inceleyin, size uygun olana
+                sahiplenme başvurusu yapın. Barınaklar başvurunuzu değerlendirip size dönüş yapar.
+            </p>
+            <a asp-controller="Hayvan" asp-action="Index" class="btn btn-ana btn-lg me-2">Hayvanları İncele</a>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-controller="Hesap" asp-action="Kayit" class="btn btn-outline-dark btn-lg">Barınak Olarak Katıl</a>
+            }
+        </div>
+        <div class="col-md-5 text-center d-none d-md-block">
+            <div class="hero-emoji">🐈 🐕<br />🐇 🐦</div>
+            <p class="fw-semibold mt-2">Şimdiye kadar <span class="text-ana">@ViewBag.SahiplendirilenSayisi</span> dostumuz yuvasına kavuştu.</p>
+        </div>
+    </div>
+</section>
+
+@* Sistemin nasıl çalıştığı: 3 rolün görevini kullanıcıya da anlatıyoruz *@
+<section class="row g-4 mb-5 text-center">
+    <div class="col-md-4">
+        <div class="adim-kart h-100">
+            <div class="fs-2">🏠</div>
+            <h5>Barınak ilan açar</h5>
+            <p class="small text-muted mb-0">Yönetici onayından geçen barınaklar sahiplendirilecek hayvanları ekler.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="adim-kart h-100">
+            <div class="fs-2">💌</div>
+            <h5>Siz başvurursunuz</h5>
+            <p class="small text-muted mb-0">Beğendiğiniz hayvanı favorilerinize ekler, kendinizi anlatan bir başvuru gönderirsiniz.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="adim-kart h-100">
+            <div class="fs-2">🤝</div>
+            <h5>Barınak karar verir</h5>
+            <p class="small text-muted mb-0">Başvurunuz onaylanınca hayvan "sahiplendirildi" olarak işaretlenir.</p>
+        </div>
+    </div>
+</section>
+
+@if (Model.Any())
+{
+    <h3 class="fw-bold mb-3">Yeni gelenler</h3>
+    <div class="row g-4">
+        @foreach (var h in Model)
+        {
+            <div class="col-md-4">
+                <a asp-controller="Hayvan" asp-action="Detay" asp-route-id="@h.HayvanId" class="text-decoration-none text-reset">
+                    <div class="card hayvan-kart h-100">
+                        <partial name="_HayvanGorsel" model="h" />
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">@h.Ad</h5>
+                            <p class="text-muted small mb-0">@h.Tur.TurAdi · @h.Yas yaş · @h.Sehir</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,119 @@
+@*
+    HAYVAN DETAY SAYFASI
+    Kullanıcı rolündeyse "Sahiplenmek İstiyorum" butonu bir pencere (Bootstrap
+    modal) açar. Form AJAX ile gönderilir (wwwroot/js/basvuru.js).
+*@
+@model HayvanDetayViewModel
+@{
+    var h = Model.Hayvan;
+    ViewData["Title"] = h.Ad;
+    bool musait = h.Durum == HayvanDurum.Sahiplendirilebilir;
+}
+
+<nav class="small mb-3">
+    <a asp-action="Index" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Tüm hayvanlar</a>
+</nav>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="detay-gorsel">
+            <partial name="_HayvanGorsel" model="h" />
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="d-flex align-items-center gap-3 mb-2">
+            <h1 class="fw-bold mb-0">@h.Ad</h1>
+            @if (musait)
+            {
+                <span class="badge bg-success-subtle text-success-emphasis">Sahiplendirilebilir</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">Sahiplendirildi 🎉</span>
+            }
+            @if (User.IsInRole(Roller.Kullanici))
+            {
+                <button type="button" class="btn-favori ms-auto fs-4 @(Model.FavorideMi ? "aktif" : "")" data-hayvan-id="@h.HayvanId">
+                    <i class="bi @(Model.FavorideMi ? "bi-heart-fill" : "bi-heart")"></i>
+                </button>
+            }
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="ozellik">@Gorunum.TurEmoji(h.Tur.TurAdi) @h.Tur.TurAdi</span>
+            <span class="ozellik">@h.Cinsiyet</span>
+            <span class="ozellik">@h.Yas yaşında</span>
+            <span class="ozellik"><i class="bi bi-geo-alt"></i> @h.Sehir</span>
+        </div>
+
+        <p class="lead">@h.Aciklama</p>
+
+        <div class="barinak-kutu mb-4">
+            <div class="small text-muted">İlanı veren barınak</div>
+            <div class="fw-semibold">🏠 @h.Barinak.AdSoyad</div>
+            @if (!string.IsNullOrEmpty(h.Barinak.Telefon))
+            {
+                <div class="small"><i class="bi bi-telephone"></i> @h.Barinak.Telefon</div>
+            }
+        </div>
+
+        @* Butonun durumu role ve iş kurallarına göre değişir *@
+        @if (!musait)
+        {
+            <p class="text-muted">Bu dostumuz yeni yuvasına kavuştu.</p>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-controller="Hesap" asp-action="Giris" asp-route-returnUrl="@Context.Request.Path" class="btn btn-ana btn-lg">
+                Başvurmak için giriş yapın
+            </a>
+        }
+        else if (User.IsInRole(Roller.Kullanici))
+        {
+            if (Model.ZatenBasvurdu)
+            {
+                <button class="btn btn-secondary btn-lg" disabled>Başvurunuz alındı</button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-ana btn-lg" id="basvuruAcButon" data-bs-toggle="modal" data-bs-target="#basvuruModal">
+                    💌 Sahiplenmek İstiyorum
+                </button>
+            }
+        }
+    </div>
+</div>
+
+@* BAŞVURU PENCERESİ (MODAL) - Sadece kullanıcılar için *@
+@if (User.IsInRole(Roller.Kullanici) && musait && !Model.ZatenBasvurdu)
+{
+    <div class="modal fade" id="basvuruModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form class="modal-content" id="basvuruFormu">
+                <div class="modal-header">
+                    <h5 class="modal-title">@h.Ad için sahiplenme başvurusu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="HayvanId" value="@h.HayvanId" />
+                    <label class="form-label" for="basvuruMesaj">Kendinizden ve yaşam alanınızdan bahsedin</label>
+                    <textarea class="form-control" id="basvuruMesaj" name="Mesaj" rows="5" maxlength="500"
+                              placeholder="Örn: Bahçeli evde yaşıyorum, daha önce kedi baktım..."></textarea>
+                    @* Karakter sayacı - her tuşta JavaScript günceller *@
+                    <div class="d-flex justify-content-between small mt-1">
+                        <span id="basvuruHata" class="text-danger"></span>
+                        <span class="text-muted"><span id="karakterSayac">0</span>/500 (en az 20)</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-ana" id="basvuruGonder" disabled>Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/basvuru.js" asp-append-version="true"></script>
+}

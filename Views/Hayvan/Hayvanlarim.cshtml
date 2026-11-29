@@ -1,0 +1,100 @@
+@*
+    BARINAĞIN KENDİ İLANLARI
+    Sil butonu AJAX ile çalışır: onay sorulur, sunucu "silindi" derse satır
+    sayfa yenilenmeden tablodan kaybolur (wwwroot/js/hayvan-yonetim.js).
+*@
+@model List<Hayvan>
+@{
+    ViewData["Title"] = "Hayvanlarım";
+    bool onayli = ViewBag.Onayli;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold mb-0">Hayvanlarım</h2>
+    @if (onayli)
+    {
+        <a asp-action="Ekle" class="btn btn-ana"><i class="bi bi-plus-lg"></i> Yeni İlan</a>
+    }
+</div>
+
+@if (!onayli)
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-hourglass-split"></i>
+        Barınak hesabınız <strong>yönetici onayı bekliyor</strong>. Onaylandıktan sonra ilan açabilirsiniz.
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="bos-durum">
+        <div class="fs-1">🐾</div>
+        <p class="mb-0">Henüz ilanınız yok.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle bg-white rounded-3 overflow-hidden">
+            <thead class="table-light">
+                <tr>
+                    <th>Hayvan</th>
+                    <th>Tür</th>
+                    <th>Durum</th>
+                    <th class="text-center">Bekleyen Başvuru</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model)
+                {
+                    int bekleyen = h.Basvurus.Count(b => b.Durum == BasvuruDurum.Beklemede);
+                    @* id="satir-5": JavaScript silinen satırı bu id ile bulup kaldırır *@
+                    <tr id="satir-@h.HayvanId">
+                        <td>
+                            <a asp-action="Detay" asp-route-id="@h.HayvanId" class="fw-semibold text-decoration-none">@h.Ad</a>
+                            <div class="small text-muted">@h.Cinsiyet · @h.Yas yaş</div>
+                        </td>
+                        <td>@Gorunum.TurEmoji(h.Tur.TurAdi) @h.Tur.TurAdi</td>
+                        <td>
+                            @if (h.Durum == HayvanDurum.Sahiplendirildi)
+                            {
+                                <span class="badge bg-secondary">Sahiplendirildi</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Sahiplendirilebilir</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @if (bekleyen > 0)
+                            {
+                                <a asp-controller="Basvuru" asp-action="Gelenler" class="badge bg-warning text-dark text-decoration-none">@bekleyen</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">-</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Duzenle" asp-route-id="@h.HayvanId" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i> Düzenle
+                            </a>
+                            @if (h.Durum != HayvanDurum.Sahiplendirildi)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-hayvan-sil"
+                                        data-id="@h.HayvanId" data-ad="@h.Ad">
+                                    <i class="bi bi-trash"></i> Sil
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/hayvan-yonetim.js" asp-append-version="true"></script>
+}

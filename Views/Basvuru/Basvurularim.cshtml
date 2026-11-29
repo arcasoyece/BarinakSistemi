@@ -1,0 +1,57 @@
+@* KULLANICININ BAŞVURULARI - "İptal Et" butonu AJAX ile çalışır (basvuru.js) *@
+@model List<Basvuru>
+@{
+    ViewData["Title"] = "Başvurularım";
+}
+
+<h2 class="fw-bold mb-3">Başvurularım</h2>
+
+@if (!Model.Any())
+{
+    <div class="bos-durum">
+        <div class="fs-1">💌</div>
+        <p>Henüz bir başvurunuz yok.</p>
+        <a asp-controller="Hayvan" asp-action="Index" class="btn btn-ana">Hayvanlara göz at</a>
+    </div>
+}
+else
+{
+    <div class="row g-3" id="basvuruListesi">
+        @foreach (var b in Model)
+        {
+            <div class="col-md-6" id="basvuru-@b.BasvuruId">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <a asp-controller="Hayvan" asp-action="Detay" asp-route-id="@b.HayvanId" class="fw-bold text-decoration-none fs-5">
+                                    @Gorunum.TurEmoji(b.Hayvan.Tur.TurAdi) @b.Hayvan.Ad
+                                </a>
+                                <div class="small text-muted">@b.Hayvan.Barinak.AdSoyad · @b.BasvuruTarihi.ToString("dd.MM.yyyy HH:mm")</div>
+                            </div>
+                            <span class="badge bg-@Gorunum.BasvuruRenk(b.Durum)">@Gorunum.BasvuruMetin(b.Durum)</span>
+                        </div>
+                        <p class="small mb-2 fst-italic">"@b.Mesaj"</p>
+
+                        @if (b.Durum == BasvuruDurum.Onaylandi && !string.IsNullOrEmpty(b.Hayvan.Barinak.Telefon))
+                        {
+                            <div class="alert alert-success small py-2 mb-0">
+                                Tebrikler! Teslim için barınakla iletişime geçin: <strong>@b.Hayvan.Barinak.Telefon</strong>
+                            </div>
+                        }
+                        @if (b.Durum == BasvuruDurum.Beklemede)
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-danger btn-basvuru-iptal" data-id="@b.BasvuruId">
+                                Başvuruyu İptal Et
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/basvuru.js" asp-append-version="true"></script>
+}

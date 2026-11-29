@@ -1,0 +1,13 @@
+# Derleme çıktıları (her bilgisayarda yeniden oluşur, GitHub'a yüklenmez)
+bin/
+obj/
+
+# Editör ayarları
+.vs/
+.vscode/
+*.user
+*.suo
+
+# İşletim sistemi dosyaları
+Thumbs.db
+.DS_Store

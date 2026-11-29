@@ -1,0 +1,106 @@
+/* ==========================================================================
+   SITE.CSS - Bootstrap'in üzerine kendi renklerimiz ve küçük görsel düzenlemeler
+   Renkler en üstte değişken (CSS variable) olarak tanımlı; tek yerden değişir.
+   ========================================================================== */
+:root {
+    --ana: #d9733f;          /* Sıcak turuncu - ana renk */
+    --ana-koyu: #b85a2b;
+    --krem: #fbf6f0;         /* Sayfa arka planı */
+    --kahve: #3d2c22;        /* Yazı rengi */
+    --kenar: #eadfd3;
+}
+
+body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: var(--krem);
+    color: var(--kahve);
+}
+
+.text-ana { color: var(--ana); }
+.bg-ana { background-color: var(--ana) !important; }
+
+/* Ana buton */
+.btn-ana {
+    background: var(--ana);
+    border-color: var(--ana);
+    color: #fff;
+    font-weight: 700;
+}
+.btn-ana:hover, .btn-ana:focus { background: var(--ana-koyu); border-color: var(--ana-koyu); color: #fff; }
+.btn-ana:disabled { background: var(--ana); opacity: .55; color: #fff; }
+
+.navbar-brand { color: var(--kahve) !important; }
+.logo-pati { display: inline-block; transform: rotate(-15deg); }
+.nav-link { font-weight: 600; }
+
+/* Ana sayfa karşılama alanı */
+.hero { background: linear-gradient(135deg, #fde6d4 0%, #fff5ea 100%); border: 1px solid var(--kenar); }
+.hero-emoji { font-size: 4.5rem; line-height: 1.3; }
+.adim-kart { background: #fff; border: 1px solid var(--kenar); border-radius: 1rem; padding: 1.5rem; }
+
+/* Hayvan kartları */
+.hayvan-kart {
+    border: 1px solid var(--kenar);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.hayvan-kart:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1.25rem rgba(61, 44, 34, .08); }
+
+.hayvan-gorsel {
+    aspect-ratio: 4 / 3;
+    background: #f3e7da;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.hayvan-gorsel img { width: 100%; height: 100%; object-fit: cover; }
+.hayvan-emoji { font-size: 4.5rem; }
+.detay-gorsel .hayvan-gorsel { border-radius: 1.25rem; aspect-ratio: 1 / 1; }
+.detay-gorsel .hayvan-emoji { font-size: 8rem; }
+
+/* Favori (kalp) butonu */
+.btn-favori {
+    border: 0;
+    background: transparent;
+    color: #b9a89a;
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 0;
+    transition: transform .1s;
+}
+.btn-favori:hover { transform: scale(1.15); }
+.btn-favori.aktif { color: #e0464e; }
+
+/* Detay sayfası küçük özellik etiketleri */
+.ozellik { background: #fff; border: 1px solid var(--kenar); border-radius: 2rem; padding: .25rem .8rem; font-size: .9rem; }
+.barinak-kutu { background: #fff; border: 1px solid var(--kenar); border-radius: .75rem; padding: .75rem 1rem; }
+
+/* Filtre ve formlar */
+.filtre-kutu { background: #fff; border: 1px solid var(--kenar); border-radius: 1rem; padding: .75rem; margin-left: 0; margin-right: 0; }
+.form-kart { border: 1px solid var(--kenar); border-radius: 1rem; }
+.form-control:focus, .form-select:focus { border-color: var(--ana); box-shadow: 0 0 0 .2rem rgba(217, 115, 63, .2); }
+.onizleme-kutu {
+    aspect-ratio: 1 / 1;
+    background: #f3e7da;
+    border-radius: .75rem;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 3rem; overflow: hidden;
+}
+.onizleme-kutu img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Boş liste mesajı */
+.bos-durum { text-align: center; padding: 3rem 1rem; background: #fff; border: 1px dashed var(--kenar); border-radius: 1rem; color: #8a7769; }
+
+/* Admin paneli istatistik kartları */
+.stat-kart { background: #fff; border: 1px solid var(--kenar); border-radius: 1rem; padding: 1.25rem; height: 100%; }
+.stat-kart.vurgu { border-color: var(--ana); }
+.stat-sayi { font-size: 2rem; font-weight: 800; color: var(--ana); line-height: 1.1; }
+.stat-etiket { font-size: .85rem; color: #8a7769; }
+
+/* Tablolar */
+.table { border: 1px solid var(--kenar); }
+
+/* AJAX ile güncellenen satıra kısa süreli vurgu */
+.satir-vurgu td { background-color: #fff3cd !important; transition: background-color .3s; }

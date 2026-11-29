@@ -1,0 +1,89 @@
+@model KayitViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="card form-kart">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">Kayıt Ol</h3>
+                <p class="text-muted small mb-4">Zaten hesabınız var mı? <a asp-action="Giris">Giriş yapın</a></p>
+
+                <form asp-action="Kayit" method="post" id="kayitFormu">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    @* Hesap türü seçimi. Seçime göre JavaScript etiket metnini ve bilgi kutusunu değiştirir (DOM) *@
+                    <label class="form-label">Hesap Türü</label>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <input type="radio" class="btn-check" asp-for="HesapTuru" value="Kullanici" id="turKullanici" />
+                            <label class="btn btn-outline-secondary w-100 py-3" for="turKullanici">
+                                🙋 Sahiplenmek istiyorum
+                            </label>
+                        </div>
+                        <div class="col-6">
+                            <input type="radio" class="btn-check" asp-for="HesapTuru" value="Barinak" id="turBarinak" />
+                            <label class="btn btn-outline-secondary w-100 py-3" for="turBarinak">
+                                🏠 Barınağım
+                            </label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="HesapTuru" class="text-danger small d-block mb-2"></span>
+                    <div id="barinakBilgi" class="alert alert-info small py-2 d-none">
+                        Barınak hesapları yönetici onayından sonra ilan açabilir.
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AdSoyad" class="form-label" id="adEtiketi">Ad Soyad</label>
+                        <input asp-for="AdSoyad" class="form-control" />
+                        <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                        @* AJAX e-posta kontrol sonucu buraya yazılır *@
+                        <div id="emailDurum" class="small mt-1"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Sifre" class="form-label"></label>
+                            <input asp-for="Sifre" class="form-control" />
+                            @* Şifre gücü göstergesi: her tuşa basışta JavaScript ile güncellenir *@
+                            <div class="progress mt-1" style="height:5px">
+                                <div id="sifreGucCubuk" class="progress-bar" style="width:0%"></div>
+                            </div>
+                            <span asp-validation-for="Sifre" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="SifreTekrar" class="form-label"></label>
+                            <input asp-for="SifreTekrar" class="form-control" />
+                            <span asp-validation-for="SifreTekrar" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Telefon" class="form-label"></label>
+                            <input asp-for="Telefon" class="form-control" placeholder="05xx xxx xx xx" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Sehir" class="form-label"></label>
+                            <input asp-for="Sehir" class="form-control" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-ana w-100" id="kayitButon">Kayıt Ol</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/kayit.js" asp-append-version="true"></script>
+}

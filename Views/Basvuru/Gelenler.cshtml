@@ -1,0 +1,79 @@
+@*
+    BARINAĞA GELEN BAŞVURULAR
+    "Onayla" / "Reddet" butonları AJAX ile çalışır (basvuru.js).
+    Bir başvuru onaylanınca aynı hayvana ait diğer bekleyen başvurular da
+    sunucuda otomatik reddedilir; JavaScript bu satırları da günceller.
+    data-hayvan-id: aynı hayvana ait satırları bulmak için.
+*@
+@model List<Basvuru>
+@{
+    ViewData["Title"] = "Gelen Başvurular";
+}
+
+<h2 class="fw-bold mb-1">Gelen Başvurular</h2>
+<p class="text-muted">Hayvanlarınıza gelen sahiplenme başvurularını değerlendirin.</p>
+
+@* Durum filtresi: sunucuya gitmeden satırları gösterip gizler (DOM) *@
+<div class="btn-group mb-3" role="group" id="durumFiltre">
+    <button type="button" class="btn btn-outline-secondary active" data-durum="">Tümü</button>
+    <button type="button" class="btn btn-outline-secondary" data-durum="Beklemede">Bekleyenler</button>
+    <button type="button" class="btn btn-outline-secondary" data-durum="Onaylandi">Onaylananlar</button>
+    <button type="button" class="btn btn-outline-secondary" data-durum="Reddedildi">Reddedilenler</button>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="bos-durum">
+        <div class="fs-1">📭</div>
+        <p class="mb-0">Henüz başvuru gelmedi.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>Hayvan</th>
+                    <th>Başvuran</th>
+                    <th style="min-width:250px">Mesaj</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th class="text-end">Karar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model)
+                {
+                    <tr id="basvuru-@b.BasvuruId" data-hayvan-id="@b.HayvanId" data-durum="@b.Durum">
+                        <td class="fw-semibold">@b.Hayvan.Ad</td>
+                        <td>
+                            @b.Kullanici.AdSoyad
+                            <div class="small text-muted">@b.Kullanici.Telefon · @b.Kullanici.Sehir</div>
+                        </td>
+                        <td class="small">@b.Mesaj</td>
+                        <td class="small text-muted text-nowrap">@b.BasvuruTarihi.ToString("dd.MM.yyyy")</td>
+                        <td class="durum-hucre">
+                            <span class="badge bg-@Gorunum.BasvuruRenk(b.Durum)">@Gorunum.BasvuruMetin(b.Durum)</span>
+                        </td>
+                        <td class="text-end text-nowrap karar-hucre">
+                            @if (b.Durum == BasvuruDurum.Beklemede)
+                            {
+                                <button type="button" class="btn btn-sm btn-success btn-basvuru-karar" data-id="@b.BasvuruId" data-durum="Onaylandi">
+                                    <i class="bi bi-check-lg"></i> Onayla
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-basvuru-karar" data-id="@b.BasvuruId" data-durum="Reddedildi">
+                                    <i class="bi bi-x-lg"></i> Reddet
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/basvuru.js" asp-append-version="true"></script>
+}
