@@ -95,15 +95,67 @@ Barınaklardaki hayvanların yeni sahiplerine kavuşmasını kolaylaştıran bir
 
 ### 5.2 İlişkiler (ER Diyagramı)
 
+Resim hali: [docs/ER_Diyagrami.png](docs/ER_Diyagrami.png) (rapora bu eklenebilir). GitHub aşağıdaki kodu da otomatik çizer.
+
+**Nasıl okunur?** Kutular tablo, satırlar sütun. Çizgi uçlarındaki işaretler ilişkinin sayısını gösterir: `||` = tam olarak bir, `o{` = sıfır veya çok. Örneğin Rol–Kullanici çizgisi: "bir rolde sıfır veya çok kullanıcı vardır, her kullanıcının tam olarak bir rolü vardır."
+
 ```mermaid
 erDiagram
-    Rol ||--o{ Kullanici : "sahiptir"
+    Rol ||--o{ Kullanici : "rolüdür"
     Kullanici ||--o{ Hayvan : "barınak olarak ilan açar"
     Tur ||--o{ Hayvan : "sınıflandırır"
     Kullanici ||--o{ Basvuru : "yapar"
     Hayvan ||--o{ Basvuru : "alır"
     Kullanici ||--o{ Favori : "ekler"
     Hayvan ||--o{ Favori : "eklenir"
+
+    Rol {
+        int RolId PK
+        nvarchar RolAdi UK "Admin, Barinak, Kullanici"
+    }
+    Kullanici {
+        int KullaniciId PK
+        nvarchar AdSoyad
+        nvarchar Email UK
+        nvarchar SifreHash
+        nvarchar Telefon "NULL olabilir"
+        nvarchar Sehir "NULL olabilir"
+        int RolId FK
+        bit Onayli "barınak için admin onayı"
+        bit Aktif "askıya alma"
+        datetime2 KayitTarihi
+    }
+    Tur {
+        int TurId PK
+        nvarchar TurAdi UK
+    }
+    Hayvan {
+        int HayvanId PK
+        nvarchar Ad
+        int TurId FK
+        int BarinakId FK "Kullanici.KullaniciId"
+        int Yas "0-30"
+        nvarchar Cinsiyet "Dişi / Erkek"
+        nvarchar Sehir
+        nvarchar Aciklama "NULL olabilir"
+        nvarchar FotoUrl "NULL olabilir"
+        nvarchar Durum "Sahiplendirilebilir / Sahiplendirildi"
+        datetime2 EklenmeTarihi
+    }
+    Basvuru {
+        int BasvuruId PK
+        int HayvanId FK "UK ile birlikte"
+        int KullaniciId FK "UK ile birlikte"
+        nvarchar Mesaj
+        nvarchar Durum "Beklemede / Onaylandi / Reddedildi"
+        datetime2 BasvuruTarihi
+    }
+    Favori {
+        int FavoriId PK
+        int KullaniciId FK "UK ile birlikte"
+        int HayvanId FK "UK ile birlikte"
+        datetime2 EklenmeTarihi
+    }
 ```
 
 - **Rol 1 — N Kullanici:** Bir rolde çok kullanıcı var, her kullanıcının bir rolü var.

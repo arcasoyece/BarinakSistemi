@@ -8,6 +8,19 @@ BLM5227 Web Programlama dersi projesi. Barınakların sahiplendirilecek hayvanla
 
 ---
 
+## Veritabanı ER Diyagramı
+
+6 tablo: **Rol, Kullanici, Tur, Hayvan, Basvuru, Favori**. PK = birincil anahtar, FK = yabancı anahtar, UK = benzersiz (unique).
+
+![ER Diyagramı](docs/ER_Diyagrami.png)
+
+- **Rol 1–N Kullanici**, **Tur 1–N Hayvan**, **Kullanici (barınak) 1–N Hayvan**
+- **Kullanici N–N Hayvan**: `Basvuru` ve `Favori` ara tabloları üzerinden (her ikisinde de aynı çift bir kez olabilir)
+
+Ayrıntılı açıklama: [ANLATIM.md → Veritabanı tasarımı](ANLATIM.md#5-veritabanı-tasarımı)
+
+---
+
 ## Kurulum (Windows, adım adım)
 
 ### 1. Gerekli programları kurun (bir kez)
