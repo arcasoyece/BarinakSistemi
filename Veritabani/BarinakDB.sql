@@ -194,14 +194,21 @@ INSERT INTO Kullanici (AdSoyad, Email, SifreHash, Telefon, Sehir, RolId, Onayli,
 
 INSERT INTO Tur (TurAdi) VALUES (N'Kedi'), (N'Köpek'), (N'Kuş'), (N'Tavşan');
 
--- Hayvanlar: hepsi Pati Evi Barınağı'na (KullaniciId = 2) ait
+-- Hayvanlar: hepsi Pati Evi Barınağı'na (KullaniciId = 2) ait.
+-- Fotoğraflar Unsplash'tan; adres internetteki resme işaret eder (resim veritabanında saklanmaz).
 INSERT INTO Hayvan (Ad, TurId, BarinakId, Yas, Cinsiyet, Sehir, Aciklama, FotoUrl, Durum) VALUES
-(N'Pamuk',   1, 2, 2, N'Dişi',  N'İstanbul', N'Çok uysal, kucak seven beyaz bir kedi. Aşıları tam.', NULL, N'Sahiplendirilebilir'),
-(N'Karabaş', 2, 2, 4, N'Erkek', N'İstanbul', N'Bahçeli eve uygun, çocuklarla arası çok iyi.',        NULL, N'Sahiplendirilebilir'),
-(N'Tekir',   1, 2, 1, N'Erkek', N'İstanbul', N'Oyuncu ve meraklı. Kısırlaştırıldı.',                 NULL, N'Sahiplendirilebilir'),
-(N'Maviş',   3, 2, 1, N'Dişi',  N'İstanbul', N'Muhabbet kuşu, kafesiyle birlikte verilecek.',         NULL, N'Sahiplendirilebilir'),
-(N'Zıpzıp',  4, 2, 3, N'Erkek', N'İstanbul', N'Sakin bir tavşan, havuç bağımlısı.',                   NULL, N'Sahiplendirilebilir'),
-(N'Boncuk',  2, 2, 6, N'Dişi',  N'İstanbul', N'Yaşlı ama enerjik. Yeni yuvasını buldu.',              NULL, N'Sahiplendirildi');
+(N'Pamuk',   1, 2, 2, N'Dişi',  N'İstanbul', N'Çok uysal, kucak seven beyaz bir kedi. Aşıları tam.',
+ N'https://images.unsplash.com/photo-1759015558000-28d12632084c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D&w=800&h=600&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.3', N'Sahiplendirilebilir'),
+(N'Karabaş', 2, 2, 4, N'Erkek', N'İstanbul', N'Bahçeli eve uygun, çocuklarla arası çok iyi.',
+ N'https://images.unsplash.com/photo-1602941953280-ea523175bcfc?q=80&w=742&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', N'Sahiplendirilebilir'),
+(N'Tekir',   1, 2, 1, N'Erkek', N'İstanbul', N'Oyuncu ve meraklı. Kısırlaştırıldı.',
+ N'https://images.unsplash.com/photo-1761718832428-0dc6261908b5?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', N'Sahiplendirilebilir'),
+(N'Maviş',   3, 2, 1, N'Dişi',  N'İstanbul', N'Muhabbet kuşu, kafesiyle birlikte verilecek.',
+ N'https://images.unsplash.com/photo-1773423944436-b53d60cc6f82?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', N'Sahiplendirilebilir'),
+(N'Zıpzıp',  4, 2, 3, N'Erkek', N'İstanbul', N'Sakin bir tavşan, havuç bağımlısı.',
+ N'https://images.unsplash.com/photo-1535241749838-299277b6305f?q=80&w=746&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D3fDA%3D', N'Sahiplendirilebilir'),
+(N'Boncuk',  2, 2, 6, N'Dişi',  N'İstanbul', N'Yaşlı ama enerjik. Yeni yuvasını buldu.',
+ N'https://images.unsplash.com/photo-1507270603269-dbbf5099b47c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', N'Sahiplendirildi');
 
 -- Başvurular: Ayşe (4) Pamuk'a, Mehmet (5) Pamuk'a ve Karabaş'a başvurmuş
 INSERT INTO Basvuru (HayvanId, KullaniciId, Mesaj, Durum) VALUES
