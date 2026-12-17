@@ -1,0 +1,17 @@
+@* Hayvanın fotoğrafı varsa fotoğrafı, yoksa türüne göre büyük bir emoji gösterir.
+   Fotoğraf adresi bozuksa (resim yüklenemezse) onerror ile emojiye geri döner. *@
+@model Hayvan
+@{
+    var emoji = Gorunum.TurEmoji(Model.Tur?.TurAdi);
+}
+<div class="hayvan-gorsel">
+    @if (!string.IsNullOrEmpty(Model.FotoUrl))
+    {
+        <img src="@Model.FotoUrl" alt="@Model.Ad" loading="lazy"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'), {className:'hayvan-emoji', textContent:'@emoji'}))" />
+    }
+    else
+    {
+        <span class="hayvan-emoji">@emoji</span>
+    }
+</div>

@@ -1,0 +1,81 @@
+@*
+    Ekle ve Düzenle sayfalarının ORTAK formu. Aynı alanları iki kez yazmamak
+    için partial view yaptık. Hangi action'a gönderileceğini çağıran sayfa
+    ViewData["FormAction"] ile söyler.
+*@
+@model HayvanFormViewModel
+@{
+    var aksiyon = ViewData["FormAction"]?.ToString();
+    // Düzenlemede adres /Hayvan/Duzenle/5 olmalı; eklemede id yok
+    int? rotaId = Model.HayvanId > 0 ? Model.HayvanId : null;
+}
+
+<form asp-action="@aksiyon" asp-route-id="@rotaId" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+    <input type="hidden" asp-for="HayvanId" />
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Ad" class="form-label"></label>
+                    <input asp-for="Ad" class="form-control" />
+                    <span asp-validation-for="Ad" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TurId" class="form-label"></label>
+                    <select asp-for="TurId" asp-items="ViewBag.Turler" class="form-select">
+                        <option value="">Seçin...</option>
+                    </select>
+                    <span asp-validation-for="TurId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Yas" class="form-label"></label>
+                    <input asp-for="Yas" class="form-control" type="number" min="0" max="30" />
+                    <span asp-validation-for="Yas" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Cinsiyet" class="form-label"></label>
+                    <select asp-for="Cinsiyet" class="form-select">
+                        <option value="">Seçin...</option>
+                        <option value="Dişi">Dişi</option>
+                        <option value="Erkek">Erkek</option>
+                    </select>
+                    <span asp-validation-for="Cinsiyet" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Sehir" class="form-label"></label>
+                    <input asp-for="Sehir" class="form-control" />
+                    <span asp-validation-for="Sehir" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Aciklama" class="form-label"></label>
+                <textarea asp-for="Aciklama" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Aciklama" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FotoUrl" class="form-label"></label>
+                <input asp-for="FotoUrl" class="form-control" placeholder="https://..." id="fotoUrl" />
+                <span asp-validation-for="FotoUrl" class="text-danger small"></span>
+                <div class="form-text">İsteğe bağlı. Boş bırakılırsa türüne göre bir simge gösterilir.</div>
+            </div>
+        </div>
+
+        @* Canlı fotoğraf önizleme: URL kutusuna yazıldıkça JavaScript <img>'in src'sini değiştirir (DOM) *@
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Önizleme</label>
+            <div class="onizleme-kutu">
+                <img id="fotoOnizleme" src="@Model.FotoUrl" alt="" class="@(string.IsNullOrEmpty(Model.FotoUrl) ? "d-none" : "")" />
+                <span id="fotoYok" class="@(string.IsNullOrEmpty(Model.FotoUrl) ? "" : "d-none")">🐾<br /><small class="text-muted">Fotoğraf yok</small></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-ana">Kaydet</button>
+        <a asp-action="Hayvanlarim" class="btn btn-outline-secondary">Vazgeç</a>
+    </div>
+</form>

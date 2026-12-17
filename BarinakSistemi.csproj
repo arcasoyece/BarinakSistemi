@@ -1,0 +1,31 @@
+<!--
+  PROJE DOSYASI: Projenin hangi .NET sürümüyle çalıştığını ve hangi
+  ek paketleri (NuGet) kullandığını söyler.
+-->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- .NET 8 (uzun süreli destek sürümü) -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- string? gibi "boş olabilir" işaretlerini açar; hataları erken yakalar -->
+    <Nullable>enable</Nullable>
+    <!-- Sık kullanılan "using" satırlarını otomatik ekler -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Entity Framework Core'un SQL Server sürücüsü: C# kodunu SQL Server'a bağlar -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+    <!-- Scaffold-DbContext (veritabanından model üretme) komutu için gerekli -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!-- Visual Studio'daki Package Manager Console komutları (Scaffold-DbContext) için -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

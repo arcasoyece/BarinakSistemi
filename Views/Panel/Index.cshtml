@@ -1,0 +1,64 @@
+@*
+    ADMİN PANELİ
+    Sayılar sayfa ilk açıldığında "…" olarak görünür. Ardından admin.js,
+    /Panel/Istatistik adresine AJAX isteği atar ve gelen JSON'daki sayıları
+    ilgili kutulara yazar. Tür dağılımı çubukları da JavaScript ile oluşturulur.
+*@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Yönetim Paneli</h2>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="istatistikYenile">
+        <i class="bi bi-arrow-clockwise"></i> Yenile
+    </button>
+</div>
+
+<div class="row g-3 mb-4" id="istatistikKartlari">
+    <div class="col-6 col-lg">
+        <div class="stat-kart"><div class="stat-sayi" data-alan="toplamHayvan">…</div><div class="stat-etiket">Toplam ilan</div></div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="stat-kart"><div class="stat-sayi" data-alan="sahiplendirilen">…</div><div class="stat-etiket">Sahiplendirilen</div></div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="stat-kart"><div class="stat-sayi" data-alan="bekleyenBasvuru">…</div><div class="stat-etiket">Bekleyen başvuru</div></div>
+    </div>
+    <div class="col-6 col-lg">
+        <a asp-controller="Kullanici" asp-action="Index" asp-route-rol="Barinak" class="text-decoration-none text-reset">
+            <div class="stat-kart vurgu"><div class="stat-sayi" data-alan="onayBekleyenBarinak">…</div><div class="stat-etiket">Onay bekleyen barınak</div></div>
+        </a>
+    </div>
+    <div class="col-12 col-lg">
+        <div class="stat-kart"><div class="stat-sayi" data-alan="toplamKullanici">…</div><div class="stat-etiket">Kayıtlı kullanıcı</div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold">Türlere göre ilanlar</h5>
+                @* JavaScript buraya her tür için bir çubuk ekleyecek *@
+                <div id="turDagilimi" class="mt-3 text-muted small">Yükleniyor…</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold">Hızlı erişim</h5>
+                <div class="list-group list-group-flush">
+                    <a asp-controller="Kullanici" asp-action="Index" class="list-group-item list-group-item-action">👥 Kullanıcıları yönet</a>
+                    <a asp-controller="Tur" asp-action="Index" class="list-group-item list-group-item-action">🏷️ Hayvan türlerini düzenle</a>
+                    <a asp-controller="Hayvan" asp-action="Denetim" class="list-group-item list-group-item-action">🔎 İlanları denetle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+}

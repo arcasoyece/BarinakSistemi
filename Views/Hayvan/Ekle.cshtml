@@ -1,0 +1,17 @@
+@model HayvanFormViewModel
+@{
+    ViewData["Title"] = "Yeni İlan";
+    ViewData["FormAction"] = "Ekle"; // Ortak form bu action'a gönderilsin
+}
+
+<h2 class="fw-bold mb-4">Yeni Sahiplendirme İlanı</h2>
+<div class="card form-kart">
+    <div class="card-body p-4">
+        <partial name="_HayvanForm" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/hayvan-yonetim.js" asp-append-version="true"></script>
+}
